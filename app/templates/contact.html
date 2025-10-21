@@ -138,7 +138,7 @@
             <div class="col-12 col-md-8 col-lg-6 py-3">
 
                 <div class="form-control" data-aos="fade-right" data-aos-duration="800">
-                    <form action="{{ url_for('zs_mail.send_mail') }}" method="POST" class="gtm-contact-form-submitted">
+                    <form id="contact-form" class="gtm-contact-form-submitted">
                         <div class="mb-1 mx-sm-4">
                             <label for="contact-form-name" class="form-label">Name</label>
                             <input name="name" type="text" class="form-control" id="contact-form-name"
@@ -329,6 +329,12 @@
 
     <script>
         AOS.init();
+        
+        // Handle form submission for deprecation notice
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevent form submission
+            alert('This page is deprecated. Please visit zachary-sturman.com for up to date projects and contact info.');
+        });
     </script>
 
 </body>
